@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Araguaia Receptivo - Sua Aventura Começa Aqui!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'araguaia-primary': '#0E7490', // Azul mais vivo
+                        'araguaia-secondary': '#059669', // Verde mais vivo
+                        'araguaia-accent': '#EA580C', // Laranja mais vivo
+                        'araguaia-dark': '#1E293B',
+                        'araguaia-light': '#F8FAFC'
+                    },
+                    fontFamily: {
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out forwards'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="font-roboto text-araguaia-dark bg-araguaia-light">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-water text-araguaia-primary text-2xl"></i>
+                    <h1 class="text-2xl font-montserrat font-bold text-araguaia-primary">Araguaia<span class="text-araguaia-accent">Receptivo</span></h1>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="px-3 py-2 text-araguaia-dark hover:text-araguaia-primary transition-colors duration-300 font-medium">Home</a>
+                    <a href="#quem-somos" class="px-3 py-2 text-araguaia-dark hover:text-araguaia-primary transition-colors duration-300 font-medium">Quem Somos</a>
+                    <a href="#pacotes" class="px-3 py-2 text-araguaia-dark hover:text-araguaia-primary transition-colors duration-300 font-medium">Pacotes</a>
+                    <a href="#contato" class="px-3 py-2 text-araguaia-dark hover:text-araguaia-primary transition-colors duration-300 font-medium">Contato</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-araguaia-dark focus:outline-none" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-3 pb-3 space-y-2">
+                <a href="#home" class="block px-3 py-2 rounded-md text-araguaia-dark hover:bg-araguaia-primary/10 transition-colors duration-300">Home</a>
+                <a href="#quem-somos" class="block px-3 py-2 rounded-md text-araguaia-dark hover:bg-araguaia-primary/10 transition-colors duration-300">Quem Somos</a>
+                <a href="#pacotes" class="block px-3 py-2 rounded-md text-araguaia-dark hover:bg-araguaia-primary/10 transition-colors duration-300">Pacotes</a>
+                <a href="#contato" class="block px-3 py-2 rounded-md text-araguaia-dark hover:bg-araguaia-primary/10 transition-colors duration-300">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section - Moderna -->
+    <section id="home" class="relative h-[80vh] min-h-[600px] bg-araguaia-primary">
+        <div class="absolute inset-0 bg-gradient-to-r from-araguaia-primary/90 to-araguaia-secondary/80">
+            <div class="absolute inset-0 flex items-center justify-center px-4">
+                <div class="text-center text-white max-w-4xl animate-fade-in">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-montserrat font-bold mb-6 leading-tight">
+                        Aventure-se no <span class="text-araguaia-accent">Rio Araguaia</span>
+                    </h1>
+                    <p class="text-xl mb-8 leading-relaxed max-w-2xl mx-auto">
+                        Experiências únicas de pesca e ecoturismo em São Miguel do Araguaia
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#pacotes" class="inline-block bg-araguaia-accent hover:bg-araguaia-accent/90 text-white font-montserrat font-semibold px-8 py-3 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl">
+                            Nossos Pacotes
+                        </a>
+                        <a href="https://wa.me/5562999999999" target="_blank" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-montserrat font-semibold px-8 py-3 rounded-lg transition-all duration-300 border border-white/30">
+                            <i class="fab fa-whatsapp"></i>
+                            Fale no WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#quem-somos" class="block">
+                <i class="fas fa-chevron-down text-white text-2xl hover:text-araguaia-accent transition-colors duration-300"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Quem Somos Section - Texto mais conciso -->
+    <section id="quem-somos" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-araguaia-dark mb-4">Conheça a Araguaia Receptivo</h2>
+                <div class="w-24 h-1 bg-araguaia-accent mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Especialistas em criar experiências inesquecíveis no coração do Brasil
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="space-y-6 text-lg leading-relaxed">
+                        <p class="p-4 bg-araguaia-light rounded-lg">
+                            Há mais de 10 anos levando turistas para viver o melhor do Rio Araguaia. Oferecemos pacotes exclusivos de hospedagem em hotéis e emocionantes expedições em barcos-hotéis, tudo com segurança e conforto.
+                        </p>
+                        <p>
+                            Nossa equipe local conhece cada recanto do rio e está pronta para proporcionar a você momentos únicos de pesca, ecoturismo e contato com a natureza exuberante da região.
+                        </p>
+                        <div class="bg-araguaia-primary/5 p-4 rounded-lg border-l-4 border-araguaia-accent">
+                            <p class="font-semibold text-araguaia-primary">Tudo planejado para que você só precise se preocupar em aproveitar!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <img src="quem-somos.jpg" alt="Rio Araguaia" class="rounded-xl shadow-xl w-full h-auto object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pacotes Section -->
+    <section id="pacotes" class="py-16 bg-araguaia-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold text-araguaia-dark mb-4">Nossos Pacotes</h2>
+                <div class="w-24 h-1 bg-araguaia-accent mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Experiências cuidadosamente planejadas para todos os tipos de aventura
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Barco Hotel Garça Branca -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="garca-branca.jpg" alt="Barco Hotel Garça Branca" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-araguaia-dark/70 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-montserrat font-semibold text-araguaia-dark mb-2">Barco Hotel Garça Branca</h3>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            Experiência completa de pesca e lazer com infraestrutura de primeira.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-araguaia-primary font-semibold">Sob consulta</span>
+                            <a href="detalhe-pacote.html?pacote=garca-branca" class="bg-araguaia-primary hover:bg-araguaia-dark text-white px-4 py-2 rounded-lg transition-colors duration-300 text-sm">
+                                Detalhes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pousada Canoeiros -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="pousada-canoeiros.jpg" alt="Pousada Canoeiros" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-araguaia-dark/70 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-montserrat font-semibold text-araguaia-dark mb-2">Pousada Canoeiros</h3>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            Aconchego e charme às margens do Rio Araguaia.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-araguaia-primary font-semibold">Sob consulta</span>
+                            <a href="detalhe-pacote.html?pacote=pousada-canoeiros" class="bg-araguaia-primary hover:bg-araguaia-dark text-white px-4 py-2 rounded-lg transition-colors duration-300 text-sm">
+                                Detalhes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barco Hotel Piraíba GO -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="piraiba-go.jpg" alt="Barco Hotel Piraíba GO" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-araguaia-dark/70 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-montserrat font-semibold text-araguaia-dark mb-2">Barco Hotel Piraíba GO</h3>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            Conforto e funcionalidade para sua aventura de pesca.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-araguaia-primary font-semibold">Sob consulta</span>
+                            <a href="detalhe-pacote.html?pacote=piraiba-go" class="bg-araguaia-primary hover:bg-araguaia-dark text-white px-4 py-2 rounded-lg transition-colors duration-300 text-sm">
+                                Detalhes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barco Pescador 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="barco-pescador-1.jpg" alt="Barco Pescador 1" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-araguaia-dark/70 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-montserrat font-semibold text-araguaia-dark mb-2">Barco Pescador 1</h3>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            Expedição autêntica e emocionante pelo Rio Araguaia.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-araguaia-primary font-semibold">Sob consulta</span>
+                            <a href="detalhe-pacote.html?pacote=barco-pescador-1" class="bg-araguaia-primary hover:bg-araguaia-dark text-white px-4 py-2 rounded-lg transition-colors duration-300 text-sm">
+                                Detalhes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="py-16 bg-araguaia-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-montserrat font-bold mb-4">Fale Conosco</h2>
+                <div class="w-24 h-1 bg-araguaia-accent mx-auto mb-6"></div>
+                <p class="text-lg max-w-2xl mx-auto">
+                    Pronto para sua aventura? Entre em contato e vamos planejar sua viagem!
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-8">
+                <div class="bg-white/10 p-6 rounded-xl text-center hover:bg-white/20 transition-colors duration-300">
+                    <div class="w-16 h-16 bg-araguaia-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone-alt text-araguaia-accent text-2xl"></i>
+                    </div>
+                    <h3 class="font-montserrat font-bold mb-2">Telefone</h3>
+                    <p class="mb-4">(62) 99999-9999</p>
+                    <a href="tel:+5562999999999" class="inline-block bg-araguaia-accent hover:bg-araguaia-accent/90 text-white px-4 py-2 rounded-lg text-sm transition-colors duration-300">
+                        Ligar Agora
+                    </a>
+                </div>
+                
+                <div class="bg-white/10 p-6 rounded-xl text-center hover:bg-white/20 transition-colors duration-300">
+                    <div class="w-16 h-16 bg-araguaia-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-whatsapp text-araguaia-accent text-2xl"></i>
+                    </div>
+                    <h3 class="font-montserrat font-bold mb-2">WhatsApp</h3>
+                    <p class="mb-4">Atendimento rápido</p>
+                    <a href="https://wa.me/5562999999999" target="_blank" class="inline-block bg-araguaia-accent hover:bg-araguaia-accent/90 text-white px-4 py-2 rounded-lg text-sm transition-colors duration-300">
+                        Enviar Mensagem
+                    </a>
+                </div>
+                
+                <div class="bg-white/10 p-6 rounded-xl text-center hover:bg-white/20 transition-colors duration-300">
+                    <div class="w-16 h-16 bg-araguaia-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-envelope text-araguaia-accent text-2xl"></i>
+                    </div>
+                    <h3 class="font-montserrat font-bold mb-2">E-mail</h3>
+                    <p class="mb-4">contato@araguaiareceptivo.com.br</p>
+                    <a href="mailto:contato@araguaiareceptivo.com.br" class="inline-block bg-araguaia-accent hover:bg-araguaia-accent/90 text-white px-4 py-2 rounded-lg text-sm transition-colors duration-300">
+                        Enviar E-mail
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Sem formulário -->
+    <footer class="bg-araguaia-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 items-center">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-water text-araguaia-accent text-2xl"></i>
+                        <h3 class="text-xl font-montserrat font-bold">Araguaia<span class="text-araguaia-accent">Receptivo</span></h3>
+                    </div>
+                    <p class="text-gray-400 mb-4 max-w-lg">
+                        Especialistas em experiências inesquecíveis no Rio Araguaia desde 2010.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/5562999999999" target="_blank" class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-araguaia-primary/20 p-6 rounded-xl">
+                    <h4 class="font-montserrat font-bold text-lg mb-4 text-center">Atendimento</h4>
+                    <div class="space-y-3 text-center">
+                        <p class="flex items-center justify-center space-x-2">
+                            <i class="fas fa-clock text-araguaia-accent"></i>
+                            <span>Seg-Sex: 8h às 18h</span>
+                        </p>
+                        <p class="flex items-center justify-center space-x-2">
+                            <i class="fas fa-phone-alt text-araguaia-accent"></i>
+                            <span>(62) 99999-9999</span>
+                        </p>
+                        <a href="https://wa.me/5562999999999" target="_blank" class="inline-flex items-center justify-center space-x-2 bg-araguaia-accent hover:bg-araguaia-accent/90 text-white px-4 py-2 rounded-lg text-sm transition-colors duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+                <p class="text-gray-400 text-sm">
+                    © 2025 Araguaia Receptivo. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
